@@ -1711,3 +1711,72 @@
   z-index: 2 !important;
   transform: rotate(12deg) !important;
 }
+
+/* Hover feedback must not alter the card geometry or trigger a transform
+   transition while the pointer crosses the overlapping cards. */
+.hero-mini-gallery .hero-phone-card,
+.hero-mini-gallery .hero-phone-card:hover {
+  transition: box-shadow 180ms ease, border-color 180ms ease !important;
+  transform-origin: center center;
+  will-change: auto;
+}
+
+.hero-mini-gallery .hero-phone-card-0,
+.hero-mini-gallery .hero-phone-card-0:hover {
+  transform: rotate(-12deg) !important;
+}
+
+.hero-mini-gallery .hero-phone-card-1,
+.hero-mini-gallery .hero-phone-card-1:hover {
+  transform: translateX(-50%) !important;
+}
+
+.hero-mini-gallery .hero-phone-card-2,
+.hero-mini-gallery .hero-phone-card-2:hover {
+  transform: rotate(12deg) !important;
+}
+
+/* Keep the three featured cards centered in the hero instead of pushing them
+   all the way to the right edge of the banner. */
+@media (min-width: 1061px) {
+  .hero-mini-gallery {
+    margin-left: clamp(-460px, -23vw, -250px);
+  }
+
+  /* Place the search field directly below the three featured cards. */
+  .hero-unified-bar {
+    align-self: flex-start;
+    width: calc(100% - clamp(250px, 23vw, 460px));
+    margin-left: 0;
+  }
+
+  .hero-unified-bar .hub-field,
+  .hero-unified-bar .hub-divider {
+    display: none;
+  }
+
+  .hero-unified-bar .hub-inner {
+    width: 100%;
+    max-width: none;
+    padding-left: 16px;
+  }
+
+  .hero-unified-bar .hub-search-group {
+    flex: 1;
+  }
+}
+
+@media (max-width: 1060px) {
+  .hero-unified-bar .hub-field,
+  .hero-unified-bar .hub-divider {
+    display: none;
+  }
+
+  .hero-unified-bar .hub-inner {
+    justify-content: center;
+  }
+
+  .hero-unified-bar .hub-search-group {
+    width: 100%;
+  }
+}

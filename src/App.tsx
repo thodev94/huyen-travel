@@ -125,15 +125,17 @@ const App: React.FC<AppProps> = ({ initialTourId = null }) => {
           <TrustStrip />
           <About />
           <Services onSelectTour={setSelectedTourId} />
+          <PrivateBenefits />
+          <JourneyTimeline />
           <BrandStory />
           <TravelMoods />
-          <JourneyTimeline />
-          <div className="gallery-wrapper"> <Gallery onSelectTour={setSelectedTourId} /></div>
-          <PrivateBenefits />
+
+          {/* <div className="gallery-wrapper"> <Gallery onSelectTour={setSelectedTourId} /></div> */}
+
           <TravelerTypes />
-          <JourneyDetails />
+          {/* <JourneyDetails /> */}
           <StaticFaq />
-          <FinalContactCta />
+          {/* <FinalContactCta /> */}
         </>
       )}
       <Contact />

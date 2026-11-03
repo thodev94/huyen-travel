@@ -63,7 +63,7 @@ const About: React.FC = () => {
 
   const box3 = (
     <div className="box3 about-anim">
-      <h3>Perks & Skills</h3>
+      <h3>Why Choose Me</h3>
       <ul className="box3-list">
         <li>
           <svg className="box3-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
@@ -81,7 +81,7 @@ const About: React.FC = () => {
           <svg className="box3-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
             <polyline points="20 6 9 17 4 12" />
           </svg>
-          Photography Assistant
+          Your Personal Photographer (Just for Fun!)
         </li>
         <li>
           <svg className="box3-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
@@ -94,6 +94,27 @@ const About: React.FC = () => {
             <polyline points="20 6 9 17 4 12" />
           </svg>
           Hidden Gems Specialist
+        </li>
+
+        <li>
+          <svg className="box3-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+          Flexiable payment
+        </li>
+
+        <li>
+          <svg className="box3-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+          Cancellation easily
+        </li>
+
+        <li>
+          <svg className="box3-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+          Tailory your wishes
         </li>
       </ul>
     </div>

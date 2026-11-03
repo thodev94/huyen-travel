@@ -229,7 +229,7 @@ const Hero: React.FC<HeroProps> = ({ onSelectTour }) => {
               </h1>
 
               <p className="hero-sub hero-anim">
-                Private, story-led journeys through Saigon and the Mekong Delta with local guide <strong>Huyen</strong>.
+                Discover Vietnam with <strong>Huyen</strong> — your local friend for private, authentic and joy-filled journeys through Saigon, Central and Southern Vietnam.
               </p>
 
               <div className="hero-buttons hero-anim">
