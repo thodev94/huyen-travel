@@ -147,7 +147,7 @@ const Contact: React.FC = () => {
                   placeholder="Travel date, group size and places you would love to discover..."
                   className="newsletter-input newsletter-textarea"
                   value={form.note}
-                  rows={5}
+                  rows={3}
                   onChange={updateField('note')}
                   onFocus={() => setSubmitMessage('')}
                   required

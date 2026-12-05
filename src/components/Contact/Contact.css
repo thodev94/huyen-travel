@@ -1,7 +1,7 @@
 .contact-footer {
   position: relative;
   overflow: hidden;
-  padding: clamp(82px, 9vw, 132px) 20px 0;
+  padding: clamp(72px, 7vw, 112px) 20px 0;
   background:
     linear-gradient(135deg, #080c12 0%, #111827 58%, #1f1514 100%);
   color: #fff;
@@ -102,11 +102,12 @@
 
 .contact-intro h2 {
   max-width: 690px;
-  margin-bottom: 22px;
+  margin: 0 0 18px;
   color: #fff;
-  font-size: clamp(2.2rem, 4.6vw, 4.35rem);
-  line-height: 1.04;
-  letter-spacing: -0.055em;
+  font-size: var(--section-heading-size);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -0.045em;
 }
 
 .contact-brand-tagline {
@@ -120,6 +121,17 @@
   display: grid;
   gap: 10px;
   margin-top: 34px;
+}
+
+@media (min-width: 641px) and (max-width: 1060px) {
+  .contact-direct-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contact-direct-item {
+    width: 100%;
+    min-width: 0;
+  }
 }
 
 .contact-direct-item {
@@ -392,15 +404,23 @@ a.contact-direct-item:hover {
 
 @media (max-width: 640px) {
   .contact-footer {
-    padding: 66px 15px 0;
+    padding: 64px 15px 0;
   }
 
   .contact-main {
     gap: 44px;
   }
 
+  .newsletter-section {
+    order: -1;
+  }
+
+  .newsletter-textarea {
+    min-height: 104px;
+  }
+
   .contact-intro h2 {
-    font-size: 2.45rem;
+    font-size: var(--section-heading-size);
   }
 
   .contact-direct-item {

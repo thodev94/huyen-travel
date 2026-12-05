@@ -1,5 +1,6 @@
 .location-reviews-section {
-  padding: clamp(72px, 8vw, 112px) 20px;
+  padding: clamp(68px, 6.5vw, 96px) 20px;
+  padding-bottom: clamp(48px, 5vw, 72px);
   background:
     radial-gradient(ellipse at 8% 18%, color-mix(in srgb, var(--color-accent-orange) 10%, transparent), transparent 34%),
     var(--bg-soft);
@@ -12,8 +13,8 @@
 
 .location-reviews-heading {
   max-width: 720px;
-  margin: 0 auto 40px;
-  text-align: center;
+  margin: 0 0 40px;
+  text-align: left;
 }
 
 .location-reviews-kicker,
@@ -25,12 +26,27 @@
   text-transform: uppercase;
 }
 
+.location-reviews-kicker {
+  display: inline-flex;
+  align-items: center;
+}
+
+.location-reviews-kicker::before {
+  width: 28px;
+  height: 2px;
+  margin-right: 10px;
+  border-radius: 999px;
+  background: var(--grad-sunset);
+  content: '';
+}
+
 .location-reviews-heading h2 {
-  margin: 12px 0 14px;
+  margin: 12px 0 18px;
   color: var(--text-primary);
-  font-size: clamp(2rem, 4vw, 3.3rem);
+  font-size: var(--section-heading-size);
   line-height: 1.08;
   letter-spacing: -0.045em;
+  font-weight: 900;
 }
 
 .location-reviews-heading p,
@@ -145,7 +161,23 @@
   margin: 14px 0 2px;
 }
 
+@media (min-width: 761px) and (max-width: 1060px) {
+  .location-reviews-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 1060px) {
+  .location-review-card {
+    order: -1;
+  }
+}
+
 @media (max-width: 760px) {
+  .location-reviews-section {
+    padding: 64px 15px 48px;
+  }
+
   .location-reviews-grid {
     grid-template-columns: 1fr;
   }

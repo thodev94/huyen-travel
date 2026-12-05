@@ -52,6 +52,7 @@
   --font-2xl: clamp(2rem, 3.5vw, 2.5rem);
   --font-3xl: clamp(2.5rem, 5vw, 3.5rem);
   --font-4xl: clamp(3rem, 7vw, 4.5rem);
+  --section-heading-size: clamp(2rem, 3.8vw, 3.5rem);
 
   --max-width: 1440px;
 }
@@ -131,6 +132,18 @@ body {
   color: var(--text-primary);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+}
+
+section[id],
+footer[id] {
+  scroll-margin-top: 76px;
+}
+
+@media (max-width: 1024px) {
+  section[id],
+  footer[id] {
+    scroll-margin-top: 58px;
+  }
 }
 
 /* Skip link for keyboard users */
@@ -281,14 +294,14 @@ body {
 
 /* --- TYPOGRAPHY HELPERS --- */
 .section-title {
-  font-size: var(--font-3xl);
+  font-size: var(--section-heading-size);
   font-weight: 900;
   color: var(--text-primary);
-  margin-bottom: 2.2rem;
+  margin: 12px 0 18px;
   position: relative;
   display: inline-block;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
 }
 
 .section-title::after {

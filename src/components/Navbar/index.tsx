@@ -1,17 +1,16 @@
 "use client";
 import React, { useState, useEffect, useRef } from 'react';
 import { useTheme } from 'next-themes';
-import { ArrowLeft, Sun, Moon } from 'lucide-react';
+import { Sun, Moon } from 'lucide-react';
 import { useWindowSize } from '../../hooks/useWindowSize';
 import './Navbar.css';
 
 interface NavbarProps {
   onNavigate?: (id: string) => void;
   selectedTourId?: string | null;
-  onSelectTour?: (id: string | null) => void;
 }
 
-const Navbar: React.FC<NavbarProps> = ({ onNavigate, selectedTourId, onSelectTour }) => {
+const Navbar: React.FC<NavbarProps> = ({ onNavigate, selectedTourId }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
@@ -81,23 +80,6 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate, selectedTourId, onSelectTou
             <span className="logo-wind">WithHuyen</span>
           </a>
 
-          {selectedTourId && (
-            <button
-              type="button"
-              className="nav-back-button"
-              onClick={() => {
-                if (onNavigate) {
-                  onNavigate('services');
-                } else {
-                  onSelectTour?.(null);
-                }
-              }}
-              aria-label="Back to all tours"
-            >
-              <ArrowLeft size={17} aria-hidden="true" />
-              <span className="nav-back-label">Back to All Tours</span>
-            </button>
-          )}
         </div>
 
         <div className="search-container">

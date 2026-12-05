@@ -1,7 +1,7 @@
 .services {
   position: relative;
   z-index: 20;
-  padding: clamp(78px, 8vw, 120px) 20px;
+  padding: clamp(68px, 6.5vw, 100px) 20px;
   overflow: hidden;
   background:
     radial-gradient(circle at 8% 4%, rgba(239, 68, 68, 0.08), transparent 27%),
@@ -61,30 +61,28 @@
 }
 
 .services-title {
+  display: block;
+  width: 100%;
+  text-align: left;
   margin: 10px 0 14px;
-  white-space: nowrap;
-  color: transparent;
-  font-size: clamp(2.6rem, 5.2vw, 5rem);
+  white-space: normal;
+  text-wrap: balance;
+  color: var(--text-primary);
+  font-size: var(--section-heading-size);
   line-height: 1.08;
-  letter-spacing: -0.06em;
+  letter-spacing: -0.045em;
   padding-bottom: 0.08em;
   overflow: visible;
-  background: var(--grad-heading);
-  background-size: 260% 100%;
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 8px 18px rgba(239, 68, 68, 0.16));
-  animation: serviceTitleReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) both,
-    serviceTitleFlow 4s ease-in-out 0.75s infinite;
+  -webkit-text-fill-color: var(--text-primary);
+  animation: serviceTitleReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .services-title::after {
-  width: 72px;
-  background: var(--grad-heading);
-  background-size: 200% 100%;
-  box-shadow: 0 5px 14px rgba(239, 68, 68, 0.32);
-  animation: serviceTitleUnderline 2.4s ease-in-out infinite;
+  width: 50px;
+  height: 4px;
+  background: var(--grad-sunset);
+  box-shadow: none;
+  animation: none;
 }
 
 @keyframes serviceTitleReveal {
@@ -117,7 +115,8 @@
 
 .services-count {
   display: flex;
-  min-width: 156px;
+  min-width: 172px;
+  flex: 0 0 auto;
   flex-direction: column;
   align-items: center;
   padding: 16px 20px 14px;
@@ -128,12 +127,14 @@
 }
 
 .services-count strong {
+  display: block;
+  overflow: visible;
   color: var(--color-primary-deep);
   font-size: clamp(2.6rem, 4.5vw, 4rem);
   font-weight: 950;
-  line-height: 1.08;
+  line-height: 1.16;
   letter-spacing: -0.055em;
-  padding: 0.04em 0 0.08em;
+  padding: 0.1em 0 0.14em;
   background: var(--grad-heading);
   background-clip: text;
   -webkit-background-clip: text;
@@ -147,6 +148,7 @@
   font-size: 0.72rem;
   font-weight: 900;
   letter-spacing: 0.14em;
+  white-space: nowrap;
   text-transform: uppercase;
 }
 
@@ -247,7 +249,7 @@
 }
 
 .category-btn {
-  min-height: 40px;
+  min-height: 44px;
   padding: 8px 20px;
   border: 0;
   border-radius: 12px;
@@ -278,7 +280,8 @@
   padding: 0;
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
+  white-space: normal;
+  text-wrap: balance;
   border: 0;
 }
 
@@ -562,7 +565,7 @@
 
 @media (max-width: 768px) {
   .services {
-    padding: 68px 15px;
+    padding: 64px 15px;
   }
 
   .services-header {
@@ -574,14 +577,11 @@
 
   .services-title {
     width: 100%;
-    font-size: clamp(2rem, 9.2vw, 4rem);
+    font-size: var(--section-heading-size);
   }
 
   .services-count {
-    width: fit-content;
-    min-width: 132px;
-    align-items: center;
-    padding: 13px 17px 12px;
+    display: none;
   }
 
   .services-count strong {
@@ -609,7 +609,7 @@
   }
 
   .service-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
   }
 
@@ -619,6 +619,12 @@
 
   .service-img-wrapper {
     height: 255px;
+  }
+}
+
+@media (max-width: 640px) {
+  .service-grid {
+    grid-template-columns: 1fr;
   }
 }
 

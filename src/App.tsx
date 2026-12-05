@@ -115,9 +115,9 @@ const App: React.FC<AppProps> = ({ initialTourId = null }) => {
   };
 
   return (
-    <main id="main" className="main-wrapper">
+    <main id="main" className={`main-wrapper${selectedTourId ? ' tour-detail-page' : ''}`}>
       {/* <BackgroundCanvas /> */}
-      <Navbar onSelectTour={setSelectedTourId} onNavigate={handleMobileNav} selectedTourId={selectedTourId} />
+      <Navbar onNavigate={handleMobileNav} selectedTourId={selectedTourId} />
       {selectedTourId ? (
         <TourDetail tourId={selectedTourId} onSelectTour={setSelectedTourId} />
       ) : (

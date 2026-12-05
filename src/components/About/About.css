@@ -2,7 +2,7 @@
   background:
     radial-gradient(circle at 88% 12%, rgba(239, 68, 68, 0.1), transparent 30%),
     linear-gradient(180deg, var(--bg-main), color-mix(in srgb, var(--bg-soft) 72%, #fff1ed));
-  padding: 80px 20px;
+  padding: clamp(64px, 6vw, 88px) 20px;
   position: relative;
   z-index: 10;
 }
@@ -186,6 +186,7 @@
 }
 
 .box2-btn {
+  min-height: 44px;
   background: #FFFFFF;
   color: #991B1B;
   padding: 10px 24px;
@@ -290,9 +291,8 @@
   margin-bottom: 16px;
   shape-outside: circle(50%);
   shape-margin: 8px;
-  box-shadow: 0 8px 24px rgba(220, 38, 38, 0.15);
-  border: 4px solid var(--bg-pure);
-  outline: 2px solid var(--color-primary-deep);
+  border: 2px solid var(--color-primary-deep);
+  box-shadow: inset 0 0 0 3px var(--bg-pure), 0 8px 24px rgba(220, 38, 38, 0.15);
   position: relative;
   z-index: 1;
 }
@@ -348,6 +348,7 @@
 }
 
 .box4-btn {
+  min-height: 44px;
   padding: 12px 32px;
   font-size: 0.9rem;
   border-radius: var(--border-radius-full);
@@ -403,7 +404,7 @@
 
 @media (max-width: 768px) {
   .about {
-    padding: 40px 15px;
+    padding: 56px 15px;
   }
 
   .journey-avatar {

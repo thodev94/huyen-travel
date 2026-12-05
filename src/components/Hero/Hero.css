@@ -161,6 +161,7 @@
 
 .btn-hero-cta {
   display: inline-flex;
+  min-height: 44px;
   align-items: center;
   gap: 8px;
   background: var(--grad-sunset);
@@ -195,6 +196,7 @@
 
 .btn-hero-secondary {
   display: inline-flex;
+  min-height: 44px;
   align-items: center;
   justify-content: center;
   background: rgba(255, 255, 255, 0.6);
@@ -1878,5 +1880,25 @@
   .hero-mini-gallery .hero-phone-card-1,
   .hero-mini-gallery .hero-phone-card-1:hover {
     height: 334px;
+  }
+}
+
+/* Hide the floating tour photo cards on iPad-sized layouts. */
+@media (max-width: 1060px) and (min-width: 769px) {
+  .hero-mini-gallery {
+    display: none;
+  }
+}
+
+@media (min-width: 1061px) {
+  .hero-unified-bar .hub-inner {
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
 }

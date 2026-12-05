@@ -197,22 +197,18 @@ const TourDetail: React.FC<TourDetailProps> = ({ tourId, onSelectTour }) => {
               {tour.brief && <p className={styles.sidebarDesc}>{tour.brief}</p>}
 
               <div className={styles.bookBtns}>
-                <a href={whatsappLink} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none' }}>
-                  <button className={styles.btnWhatsapp}>
+                <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className={styles.btnWhatsapp}>
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
                     </svg>
                     Book via WhatsApp
-                  </button>
                 </a>
-                <a href={smsLink} style={{ textDecoration: 'none' }}>
-                  <button className={styles.btnSms}>
+                <a href={smsLink} className={styles.btnSms}>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                       <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
                       <line x1="12" y1="18" x2="12.01" y2="18" />
                     </svg>
                     Send SMS Inquiry
-                  </button>
                 </a>
               </div>
 
@@ -272,22 +268,18 @@ const TourDetail: React.FC<TourDetailProps> = ({ tourId, onSelectTour }) => {
             </div>
           ) : (
             <div className={styles.mobileFooter}>
-              <a href={whatsappLink} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none' }}>
-                <button className={`${styles.mobileBtn} ${styles.mobileWhatsapp}`}>
+              <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className={`${styles.mobileBtn} ${styles.mobileWhatsapp}`}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
                   </svg>
                   WhatsApp
-                </button>
               </a>
-              <a href={smsLink} style={{ textDecoration: 'none' }}>
-                <button className={`${styles.mobileBtn} ${styles.mobileSms}`}>
+              <a href={smsLink} className={`${styles.mobileBtn} ${styles.mobileSms}`}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
                     <polyline points="22,6 12,13 2,6" />
                   </svg>
                   SMS
-                </button>
               </a>
             </div>
           )}

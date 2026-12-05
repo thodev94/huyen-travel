@@ -5,7 +5,7 @@
 
 .engagement-section {
   position: relative;
-  padding: clamp(72px, 8vw, 118px) 20px;
+  padding: clamp(68px, 6.5vw, 96px) 20px;
   overflow: hidden;
 }
 
@@ -15,9 +15,9 @@
 }
 
 .engagement-heading-center {
-  margin-right: auto;
-  margin-left: auto;
-  text-align: center;
+  margin-right: 0;
+  margin-left: 0;
+  text-align: left;
 }
 
 .engagement-heading h2,
@@ -26,7 +26,7 @@
 .engagement-details h2,
 .engagement-final h2 {
   color: var(--text-primary);
-  font-size: clamp(2rem, 4vw, 3.55rem);
+  font-size: var(--section-heading-size);
   line-height: 1.08;
   letter-spacing: -0.045em;
   margin: 12px 0 18px;
@@ -89,6 +89,8 @@
 }
 
 .engagement-link {
+  min-height: 44px;
+  padding: 8px 0;
   color: var(--color-primary-deep);
   margin-top: 26px;
 }
@@ -439,6 +441,7 @@
 
 /* Private benefits */
 .engagement-benefits {
+  padding-top: clamp(48px, 5vw, 72px);
   background:
     radial-gradient(circle at 95% 12%, rgba(15, 118, 110, 0.08), transparent 28%),
     var(--bg-soft);
@@ -812,7 +815,11 @@
 
 @media (max-width: 768px) {
   .engagement-section {
-    padding: 64px 15px;
+    padding: 56px 15px;
+  }
+
+  .engagement-section.engagement-benefits {
+    padding-top: 48px;
   }
 
   .engagement-heading {
@@ -987,5 +994,15 @@
   .engagement-mood-card:hover,
   .engagement-benefit-card:hover {
     transform: none;
+  }
+}
+
+@media (min-width: 600px) and (max-width: 1060px) {
+  .engagement-mood-grid,
+  .engagement-journey-grid,
+  .engagement-benefit-list,
+  .engagement-traveler-grid,
+  .engagement-faq-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
