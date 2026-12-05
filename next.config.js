@@ -5,7 +5,7 @@ const nextConfig = {
     agentUpgrade: 'security'
   },
   images: {
-    qualities: [70, 75],
+    qualities: [70, 75, 82],
     remotePatterns: [
       { protocol: 'https', hostname: 'images.unsplash.com' },
       { protocol: 'https', hostname: 'upload.wikimedia.org' }
