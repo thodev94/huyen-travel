@@ -2,6 +2,10 @@ import React from 'react';
 import App from '../../../src/App';
 import toursData from '../../../public/data/tours.json';
 
+export function generateStaticParams() {
+  return (toursData as { id: string }[]).map(({ id }) => ({ id }));
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
   const p = await params;
   const tour = (toursData as any).find((t: any) => t.id === p.id);

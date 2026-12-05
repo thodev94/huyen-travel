@@ -1,5 +1,7 @@
 import toursData from '../../public/data/tours.json';
 
+export const dynamic = 'force-static';
+
 const BASE = process.env.NEXT_PUBLIC_METADATA_BASE ?? 'http://localhost:3000';
 
 export async function GET() {

@@ -1,1 +1,1 @@
-export { default, generateMetadata } from '../../tours/[id]/page';
+export { default, generateMetadata, generateStaticParams } from '../../tours/[id]/page';
