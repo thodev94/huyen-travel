@@ -1,47 +1,59 @@
 :root {
-  /* Travel palette: warm terracotta, tropical teal and soft ivory */
-  --color-primary-deep: #A84334;
-  --color-primary-bright: #B94F3A;
-  --color-primary-dark: #84392D;
+  /* Travel palette: fresh WhatsApp green and mint */
+  --color-primary: #EF4444;
+  --color-rating-star: #FBBF24;
+  --color-primary-deep:var(--color-primary);
+  --color-primary-bright: var(--color-primary);
+  --color-primary-dark: color-mix(in srgb, var(--color-primary) 32%, black);
 
   /* Accent / Secondary */
-  --color-accent-orange: #A65327;
-  --color-accent-light-orange: rgba(197, 107, 58, 0.1);
-  --color-accent-amber: #946923;
-  --color-secondary-teal: #2F766D;
-  --color-secondary-light: #26796D;
+  --color-accent-orange: var(--color-primary);
+  --color-accent-light-orange: color-mix(in srgb, var(--color-primary) 12%, transparent);
+  --color-accent-amber: var(--color-primary);
+  --color-secondary-teal: color-mix(in srgb, var(--color-primary) 58%, black);
+  --color-secondary-light: var(--color-primary);
+  --color-glow-primary: color-mix(in srgb, var(--color-primary) 14%, transparent);
+  --color-glow-secondary: color-mix(in srgb, color-mix(in srgb, var(--color-primary) 55%, white) 12%, transparent);
+  --surface-tint-primary: color-mix(in srgb, var(--color-primary) 8%, white);
+  --surface-tint-secondary: color-mix(in srgb, var(--color-primary) 12%, white);
+  --surface-tint-highlight: color-mix(in srgb, var(--color-primary) 7%, white);
+  --overlay-brand-strong: color-mix(in srgb, color-mix(in srgb, var(--color-primary) 12%, black) 93%, transparent);
+  --overlay-brand-mid: color-mix(in srgb, color-mix(in srgb, var(--color-primary) 24%, black) 85%, transparent);
+  --overlay-brand-soft: color-mix(in srgb, color-mix(in srgb, var(--color-primary) 40%, black) 64%, transparent);
 
-  /* Backgrounds: warm, light neutrals */
-  --bg-pure: #FFFEFA;
-  --bg-main: #FAF7F0;
-  --bg-soft: #F2EEE5;
-  --bg-black: #14211F;
+  /* Backgrounds derived from the primary green */
+  --bg-pure: #FFFFFF;
+   --bg-main_soft: color-mix(in srgb, var(--color-primary) 8%, white);
+  --bg-main: color-mix(in srgb, var(--color-primary) 4%, white);
+  --bg-soft: linear-gradient(135deg, var(--bg-main_soft) 0%, white 98%);
+  --bg-black: color-mix(in srgb, var(--color-primary) 12%, black);
+  --bg-brand-dark: color-mix(in srgb, var(--color-primary) 16%, black);
 
   /* Text Colors */
-  --text-dark: #182824;
-  --text-primary: #22332F;
-  --text-secondary: #52625D;
-  --text-muted: #687771;
-  --text-accent: #31433F;
+  --text-dark: color-mix(in srgb, var(--color-primary) 0%, black);
+  --text-primary: color-mix(in srgb, var(--color-primary) 0%, black);
+  --text-secondary: color-mix(in srgb, var(--color-primary) 8%, black);
+  --text-muted: color-mix(in srgb, var(--color-primary) 0%, black);
+  --text-accent: color-mix(in srgb, var(--color-primary) 5%, black);
 
   /* Borders & Shadows */
   --border-radius: 16px;
   --border-radius-sm: 10px;
   --border-radius-full: 9999px;
-  --border-color: rgba(49, 67, 63, 0.12);
-  --border-subtle: rgba(49, 67, 63, 0.07);
-  --shadow-color: rgba(43, 50, 42, 0.06);
-  --shadow-hover: rgba(168, 67, 52, 0.15);
-  --shadow-card: 0 4px 20px -2px rgba(43, 50, 42, 0.06), 0 2px 6px -1px rgba(43, 50, 42, 0.035);
-  --shadow-card-hover: 0 20px 35px -5px rgba(43, 50, 42, 0.1), 0 8px 16px -2px rgba(168, 67, 52, 0.12);
+  --border-color: color-mix(in srgb, var(--color-primary) 12%, transparent);
+  --border-subtle: color-mix(in srgb, var(--color-primary) 7%, transparent);
+  --shadow-color: color-mix(in srgb, black 6%, transparent);
+  --shadow-hover: color-mix(in srgb, var(--color-primary) 18%, transparent);
+  --shadow-card: 0 4px 20px -2px color-mix(in srgb, black 6%, transparent), 0 2px 6px -1px color-mix(in srgb, black 4%, transparent);
+  --shadow-card-hover: 0 20px 35px -5px color-mix(in srgb, black 10%, transparent), 0 8px 16px -2px color-mix(in srgb, var(--color-primary) 14%, transparent);
 
   /* Gradients */
-  --grad-sunset: linear-gradient(135deg, #A84334 0%, #A65327 100%);
-  --grad-crimson: linear-gradient(135deg, #A84334 0%, #84392D 100%);
-  --grad-heading: linear-gradient(105deg, #A84334 0%, #A65327 100%);
-  --grad-ocean: linear-gradient(135deg, #24433F 0%, #142A27 100%);
-  --grad-emerald: linear-gradient(135deg, #26796D 0%, #43957C 100%);
-  --grad-warm-glow: linear-gradient(135deg, #B94F3A 0%, #A84334 100%);
+  --grad-sunset: var(--color-primary);
+  --grad-crimson: var(--color-primary);
+  --grad-heading: var(--color-primary);
+  --grad-ocean: var(--color-primary-dark);
+  --grad-emerald: var(--color-primary);
+  --grad-warm-glow: var(--color-primary);
 
   /* Typography System (Fluid) */
   --font-xs: clamp(0.75rem, 0.8vw, 0.8rem);
@@ -58,44 +70,70 @@
 }
 
 [data-theme='dark'] {
+  --color-primary: #25D366;
   /* Backgrounds: deep forest charcoal */
-  --bg-pure: #172321;
-  --bg-main: #101917;
-  --bg-soft: #1E2B28;
-  --bg-black: #060B0A;
+  --bg-pure: color-mix(in srgb, var(--color-primary) 12%, black);
+  --bg-main: color-mix(in srgb, var(--color-primary) 8%, black);
+  --bg-soft: color-mix(in srgb, var(--color-primary) 18%, black);
+  --bg-black: color-mix(in srgb, var(--color-primary) 4%, black);
+  --bg-brand-dark: color-mix(in srgb, var(--color-primary) 22%, black);
 
   /* Text Colors */
-  --text-dark: #F7F5EF;
-  --text-primary: #F7F5EF;
-  --text-secondary: #B5C2BD;
-  --text-muted: #A2AFAA;
-  --text-accent: #E0E8E2;
+  --text-dark: color-mix(in srgb, var(--color-primary) 8%, white);
+  --text-primary: color-mix(in srgb, var(--color-primary) 8%, white);
+  --text-secondary: color-mix(in srgb, var(--color-primary) 26%, white);
+  --text-muted: color-mix(in srgb, var(--color-primary) 32%, white);
+  --text-accent: color-mix(in srgb, var(--color-primary) 18%, white);
 
   /* Borders & Shadows */
   --border-color: rgba(224, 232, 226, 0.1);
   --border-subtle: rgba(224, 232, 226, 0.06);
-  --shadow-color: rgba(0, 0, 0, 0.42);
-  --shadow-hover: rgba(232, 138, 114, 0.24);
-  --shadow-card: 0 4px 20px -2px rgba(0, 0, 0, 0.46), 0 2px 6px -1px rgba(0, 0, 0, 0.32);
-  --shadow-card-hover: 0 20px 35px -5px rgba(0, 0, 0, 0.66), 0 8px 16px -2px rgba(232, 138, 114, 0.16);
+  --shadow-color: color-mix(in srgb, black 42%, transparent);
+  --shadow-hover: color-mix(in srgb, var(--color-primary) 24%, transparent);
+  --shadow-card: 0 4px 20px -2px color-mix(in srgb, black 46%, transparent), 0 2px 6px -1px color-mix(in srgb, black 32%, transparent);
+  --shadow-card-hover: 0 20px 35px -5px color-mix(in srgb, black 66%, transparent), 0 8px 16px -2px color-mix(in srgb, var(--color-primary) 18%, transparent);
 
   /* Colors adjusted for dark mode */
-  --color-primary-deep: #E98A72;
-  --color-primary-bright: #B94F3A;
-  --color-primary-dark: #A84334;
-  --color-accent-orange: #E6A071;
-  --color-accent-light-orange: rgba(230, 160, 113, 0.14);
-  --color-accent-amber: #DDB567;
-  --color-secondary-teal: #69B6A7;
-  --color-secondary-light: #7DCCB7;
+  --color-primary-deep: color-mix(in srgb, var(--color-primary) 66%, white);
+  --color-primary-bright: var(--color-primary);
+  --color-primary-dark: color-mix(in srgb, var(--color-primary) 32%, black);
+  --color-accent-orange: var(--color-primary);
+  --color-accent-light-orange: color-mix(in srgb, var(--color-primary) 16%, transparent);
+  --color-accent-amber: var(--color-primary);
+  --color-secondary-teal: var(--color-primary);
+  --color-secondary-light: color-mix(in srgb, var(--color-primary) 66%, white);
+  --color-glow-primary: color-mix(in srgb, var(--color-primary) 17%, transparent);
+  --color-glow-secondary: color-mix(in srgb, color-mix(in srgb, var(--color-primary) 55%, white) 14%, transparent);
+  --surface-tint-primary: color-mix(in srgb, var(--color-primary) 15%, var(--bg-pure));
+  --surface-tint-secondary: color-mix(in srgb, var(--color-primary) 20%, var(--bg-pure));
+  --surface-tint-highlight: color-mix(in srgb, var(--color-primary) 12%, var(--bg-pure));
+  --overlay-brand-strong: color-mix(in srgb, color-mix(in srgb, var(--color-primary) 10%, black) 95%, transparent);
+  --overlay-brand-mid: color-mix(in srgb, color-mix(in srgb, var(--color-primary) 22%, black) 89%, transparent);
+  --overlay-brand-soft: color-mix(in srgb, color-mix(in srgb, var(--color-primary) 38%, black) 74%, transparent);
 
   /* Gradients for dark mode */
-  --grad-sunset: linear-gradient(135deg, #A84334 0%, #A65327 100%);
-  --grad-crimson: linear-gradient(135deg, #CC604C 0%, #A44638 100%);
-  --grad-heading: linear-gradient(105deg, #E98A72 0%, #E6A071 100%);
-  --grad-ocean: linear-gradient(135deg, #142A27 0%, #24433F 100%);
-  --grad-emerald: linear-gradient(135deg, #176B61 0%, #328C75 100%);
-  --grad-warm-glow: linear-gradient(135deg, #CC604C 0%, #A44638 100%);
+  --grad-sunset: var(--color-primary);
+  --grad-crimson: var(--color-primary);
+  --grad-heading: var(--color-primary);
+  --grad-ocean: var(--color-primary-dark);
+  --grad-emerald: var(--color-primary);
+  --grad-warm-glow: var(--color-primary);
+}
+
+:root[data-accent-theme='purple'] {
+  --color-primary: #724dca;
+}
+
+:root[data-accent-theme='green'] {
+  --color-primary: #1b9949;
+}
+
+:root[data-accent-theme='red'] {
+  --color-primary: #ca3c3c;
+}
+
+:root[data-accent-theme='blue'] {
+  --color-primary: #0e59d1;
 }
 
 html {
@@ -210,7 +248,7 @@ footer[id] {
   font-size: 0.95rem;
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 4px 16px rgba(242, 92, 59, 0.25);
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--color-primary) 25%, transparent);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -218,9 +256,9 @@ footer[id] {
 }
 
 .btn-primary:hover {
-  background: #E04826;
+  background: var(--color-primary-dark);
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(242, 92, 59, 0.35);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--color-primary) 35%, transparent);
 }
 
 .btn-secondary {
@@ -254,7 +292,7 @@ footer[id] {
   border-radius: var(--border-radius);
   font-weight: 700;
   font-size: 0.95rem;
-  box-shadow: 0 4px 18px rgba(242, 92, 59, 0.28);
+  box-shadow: 0 4px 18px color-mix(in srgb, var(--color-primary) 28%, transparent);
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   cursor: pointer;
   display: inline-flex;
@@ -265,7 +303,7 @@ footer[id] {
 
 .btn-grad:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(242, 92, 59, 0.4);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--color-primary) 40%, transparent);
   filter: brightness(1.05);
 }
 
@@ -277,7 +315,7 @@ footer[id] {
   padding: 12px 28px;
   font-weight: 700;
   font-size: 0.95rem;
-  box-shadow: 0 4px 16px rgba(13, 148, 99, 0.25);
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--color-primary) 25%, transparent);
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   cursor: pointer;
   display: inline-flex;
@@ -288,8 +326,8 @@ footer[id] {
 
 .btn-accent:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(13, 148, 99, 0.35);
-  background: #0B7A51;
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--color-primary) 35%, transparent);
+  background: var(--color-primary-dark);
 }
 
 /* --- TYPOGRAPHY HELPERS --- */
@@ -555,7 +593,7 @@ footer[id] {
   top: 30px;
   bottom: 30px;
   width: 2px;
-  background: linear-gradient(to bottom, var(--color-primary-bright), var(--color-accent-orange));
+  background: var(--color-primary);
   z-index: 1;
   opacity: 0.5;
 }
@@ -737,7 +775,7 @@ footer[id] {
   top: 30px;
   bottom: 30px;
   width: 2px;
-  background: linear-gradient(to bottom, var(--color-primary-bright), var(--color-accent-orange));
+  background: var(--color-primary);
   z-index: 1;
   opacity: 0.5;
 }

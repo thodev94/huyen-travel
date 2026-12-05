@@ -56,7 +56,7 @@
 }
 
 .float-btn.whatsapp {
-  background: linear-gradient(135deg, #25D366, #128C7E);
+  background: var(--color-primary);
 }
 
 .float-btn.sms {
@@ -69,7 +69,7 @@
   }
 }
 .float-btn.email {
-  background: linear-gradient(135deg, #ef4938, #c62828);
+  background: var(--grad-sunset);
 }
 
 .float-btn:focus-visible {

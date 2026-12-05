@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useEffect, useRef } from 'react';
 import { useTheme } from 'next-themes';
-import { Sun, Moon } from 'lucide-react';
+import { Check, ChevronDown, Sun, Moon } from 'lucide-react';
 import { useWindowSize } from '../../hooks/useWindowSize';
 import './Navbar.css';
 
@@ -10,16 +10,57 @@ interface NavbarProps {
   selectedTourId?: string | null;
 }
 
+type AccentTheme = 'green' | 'purple' | 'red' | 'blue';
+
+const ACCENT_THEMES: AccentTheme[] = ['green', 'purple', 'red', 'blue'];
+const ACCENT_THEME_LABELS: Record<AccentTheme, string> = {
+  green: 'Emerald',
+  purple: 'Amethyst',
+  red: 'Ruby',
+  blue: 'Sapphire',
+};
+
 const Navbar: React.FC<NavbarProps> = ({ onNavigate, selectedTourId }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
   const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
+  const [accentTheme, setAccentTheme] = useState<AccentTheme>('red');
+  const [isAccentMenuOpen, setIsAccentMenuOpen] = useState(false);
   const navRef = useRef<HTMLElement>(null);
+  const accentMenuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    const savedAccent = window.localStorage.getItem('accent-theme');
+    if (savedAccent && ACCENT_THEMES.includes(savedAccent as AccentTheme)) {
+      setAccentTheme(savedAccent as AccentTheme);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!mounted) return;
+    document.documentElement.dataset.accentTheme = accentTheme;
+    window.localStorage.setItem('accent-theme', accentTheme);
+  }, [accentTheme, mounted]);
+
+  useEffect(() => {
+    const handlePointerDown = (event: PointerEvent) => {
+      if (!accentMenuRef.current?.contains(event.target as Node)) setIsAccentMenuOpen(false);
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setIsAccentMenuOpen(false);
+    };
+    document.addEventListener('pointerdown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
   }, []);
 
   useEffect(() => {
@@ -83,15 +124,54 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate, selectedTourId }) => {
         </div>
 
         <div className="search-container">
-          {mounted && (
-            <button
-              onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
-              className="theme-toggle-btn"
-              aria-label="Toggle theme"
-            >
-              {resolvedTheme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
-            </button>
-          )}
+          <div className="appearance-controls">
+            {mounted && (
+              <button
+                onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
+                className="theme-toggle-btn"
+                aria-label="Toggle dark mode"
+                title="Toggle dark mode"
+              >
+                {resolvedTheme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+              </button>
+            )}
+            <div className="accent-theme-picker" ref={accentMenuRef}>
+              <button
+                type="button"
+                className="accent-theme-trigger"
+                aria-haspopup="menu"
+                aria-expanded={isAccentMenuOpen}
+                onClick={() => setIsAccentMenuOpen(open => !open)}
+              >
+                Theme <ChevronDown size={14} aria-hidden="true" />
+              </button>
+              {isAccentMenuOpen && (
+                <div className="accent-theme-menu" role="menu" aria-label="Choose color theme">
+                  {ACCENT_THEMES.map(theme => (
+                    <button
+                      key={theme}
+                      type="button"
+                      role="menuitemradio"
+                      aria-checked={accentTheme === theme}
+                      className={`accent-theme-option${accentTheme === theme ? ' is-active' : ''}`}
+                      onClick={() => {
+                        setAccentTheme(theme);
+                        document.documentElement.dataset.accentTheme = theme;
+                        window.localStorage.setItem('accent-theme', theme);
+                        setIsAccentMenuOpen(false);
+                      }}
+                    >
+                      <span className="accent-theme-option-name">
+                        <span className={`accent-theme-swatch is-${theme}`} aria-hidden="true" />
+                        {ACCENT_THEME_LABELS[theme]}
+                      </span>
+                      {accentTheme === theme && <Check size={15} aria-hidden="true" />}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
 
           <div className="nav-links">
             {navLinks.map(link => (

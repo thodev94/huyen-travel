@@ -12,7 +12,6 @@ import {
   StaticFaq,
   TravelerTypes,
   TravelMoods,
-  TrustStrip,
 } from './components/Engagement';
 import Services from './components/Services';
 import Gallery from './components/Gallery';
@@ -123,7 +122,6 @@ const App: React.FC<AppProps> = ({ initialTourId = null }) => {
       ) : (
         <>
           <Hero onSelectTour={setSelectedTourId} />
-          <TrustStrip />
           <About />
           <Services onSelectTour={setSelectedTourId} />
           <LocationReviews />

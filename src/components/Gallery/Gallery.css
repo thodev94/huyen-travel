@@ -3,17 +3,14 @@
   z-index: 10;
   padding: clamp(42px, 5vw, 72px) 20px;
   overflow: hidden;
-  background:
-    radial-gradient(circle at 6% 8%, rgba(239, 68, 68, 0.09), transparent 26%),
-    radial-gradient(circle at 94% 88%, rgba(249, 115, 22, 0.08), transparent 25%),
-    var(--bg-main);
+  background: var(--bg-main);
 }
 
 .gallery-inner {
   max-width: var(--max-width);
   margin: 0 auto;
   padding: clamp(20px, 2.8vw, 36px);
-  border: 1px solid color-mix(in srgb, var(--border-color) 78%, rgba(239, 68, 68, 0.2));
+  border: 1px solid color-mix(in srgb, var(--border-color) 78%, var(--color-glow-primary));
   border-radius: 30px;
   background: color-mix(in srgb, var(--bg-pure) 94%, transparent);
   box-shadow: 0 24px 60px rgba(17, 24, 39, 0.09);
@@ -107,14 +104,14 @@
 
 .gallery-controls button:hover {
   transform: translateY(-2px);
-  border-color: rgba(239, 68, 68, 0.28);
+  border-color: var(--color-glow-primary);
   background: var(--grad-sunset);
   color: #fff;
 }
 
 .gallery-controls button:focus-visible,
 .gallery-slide-card:focus-visible {
-  outline: 3px solid rgba(239, 68, 68, 0.32);
+  outline: 3px solid var(--color-glow-primary);
   outline-offset: 3px;
 }
 
@@ -146,7 +143,7 @@
 .gallery-slide-card:focus-visible {
   z-index: 2;
   transform: translateY(-6px);
-  border-color: rgba(249, 115, 22, 0.5);
+  border-color: var(--color-primary-bright);
   box-shadow: 0 20px 38px rgba(17, 24, 39, 0.24);
 }
 
@@ -215,7 +212,7 @@
   padding: 5px 9px;
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 999px;
-  background: rgba(239, 68, 68, 0.92);
+  background: rgba(36, 122, 75, 0.94);
   color: #fff;
   font-size: 0.6rem;
   font-weight: 900;
@@ -289,7 +286,7 @@
   min-width: 4%;
   border-radius: inherit;
   background: var(--grad-sunset);
-  box-shadow: 0 0 12px rgba(239, 68, 68, 0.28);
+  box-shadow: 0 0 12px var(--color-glow-primary);
   transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 

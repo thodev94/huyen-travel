@@ -84,7 +84,7 @@
   width: 28px;
   height: 28px;
   border-radius: var(--border-radius-sm);
-  background-color: rgba(220, 38, 38, 0.1);
+  background-color: color-mix(in srgb, var(--color-primary) 10%, transparent);
   color: var(--color-primary-deep);
   display: inline-flex;
   align-items: center;
@@ -147,7 +147,7 @@
   font-size: 0.78rem;
   font-weight: 800;
   z-index: 2;
-  box-shadow: 0 4px 10px rgba(220, 38, 38, 0.35);
+  box-shadow: 0 4px 10px color-mix(in srgb, var(--color-primary) 35%, transparent);
 }
 .itinerary-step-content {
   width: 100%;
@@ -161,7 +161,7 @@
 }
 .itinerary-step-content:hover {
   transform: translateX(4px);
-  border-color: rgba(220, 38, 38, 0.3);
+  border-color: color-mix(in srgb, var(--color-primary) 30%, transparent);
   box-shadow: var(--shadow-card-hover);
 }
 .itinerary-step-title {

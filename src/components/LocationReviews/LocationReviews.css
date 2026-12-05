@@ -1,9 +1,7 @@
 .location-reviews-section {
   padding: clamp(68px, 6.5vw, 96px) 20px;
   padding-bottom: clamp(48px, 5vw, 72px);
-  background:
-    radial-gradient(ellipse at 8% 18%, color-mix(in srgb, var(--color-accent-orange) 10%, transparent), transparent 34%),
-    var(--bg-soft);
+  background: var(--bg-soft);
 }
 
 .location-reviews-shell {
@@ -141,9 +139,7 @@
   align-items: flex-start;
   justify-content: center;
   padding: clamp(28px, 4vw, 48px);
-  background:
-    radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--color-accent-orange) 14%, transparent), transparent 48%),
-    var(--bg-pure);
+  background: var(--bg-pure);
 }
 
 .location-review-card .review-icon {

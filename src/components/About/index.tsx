@@ -26,19 +26,19 @@ const About: React.FC = () => {
     >
       <div className="box2-rating-wrap">
         <h2 className="box2-rating">4.9+</h2>
-        <svg className="box2-rating-icon" width="32" height="32" viewBox="0 0 24 24" fill="#FBBF24">
+        <svg className="box2-rating-icon" width="32" height="32" viewBox="0 0 24 24" fill="var(--color-rating-star)">
           <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
         </svg>
-        <svg className="box2-rating-icon" width="32" height="32" viewBox="0 0 24 24" fill="#FBBF24">
+        <svg className="box2-rating-icon" width="32" height="32" viewBox="0 0 24 24" fill="var(--color-rating-star)">
           <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
         </svg>
-        <svg className="box2-rating-icon" width="32" height="32" viewBox="0 0 24 24" fill="#FBBF24">
+        <svg className="box2-rating-icon" width="32" height="32" viewBox="0 0 24 24" fill="var(--color-rating-star)">
           <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
         </svg>
-        <svg className="box2-rating-icon" width="32" height="32" viewBox="0 0 24 24" fill="#FBBF24">
+        <svg className="box2-rating-icon" width="32" height="32" viewBox="0 0 24 24" fill="var(--color-rating-star)">
           <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
         </svg>
-        <svg className="box2-rating-icon" width="32" height="32" viewBox="0 0 24 24" fill="#FBBF24">
+        <svg className="box2-rating-icon" width="32" height="32" viewBox="0 0 24 24" fill="var(--color-rating-star)">
           <path d="M22 9.24l-7.19-.62L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21 12 17.27 18.18 21l-1.63-7.03L22 9.24zM12 15.4V6.1l1.71 4.04 4.38.38-3.32 2.88 1 4.28L12 15.4z" />
         </svg>
 

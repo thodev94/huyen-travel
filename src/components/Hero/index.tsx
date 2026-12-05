@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { createPortal } from 'react-dom';
 import { Search, Star, Map, X } from 'lucide-react';
 import { useWindowSize } from '../../hooks/useWindowSize';
+import { TrustStrip } from '../Engagement';
 import toursData from '../../../public/data/tours.json';
 import imageMapData from '../../../public/data/imageMap.json';
 import './Hero.css';
@@ -220,6 +221,8 @@ const Hero: React.FC<HeroProps> = ({ onSelectTour }) => {
         />
         <div className="hero-bg-overlay" aria-hidden="true" />
       </div>
+
+      <TrustStrip />
 
       <div className="hero-wrapper">
         {/* TOP ROW */}

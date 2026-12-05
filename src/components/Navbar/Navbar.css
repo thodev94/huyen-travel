@@ -34,7 +34,7 @@
     transform: none;
   }
 
-  .search-container > .theme-toggle-btn {
+  .search-container > .appearance-controls {
     position: absolute;
     right: 40px;
   }
@@ -145,6 +145,102 @@
   display: flex;
   align-items: center;
   gap: 18px;
+}
+
+.appearance-controls {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  z-index: 1;
+}
+
+.accent-theme-picker {
+  position: relative;
+}
+
+.accent-theme-trigger {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  gap: 6px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 750;
+  cursor: pointer;
+  transition: color 160ms ease, background 160ms ease;
+}
+
+.accent-theme-trigger:hover,
+.accent-theme-trigger[aria-expanded='true'] {
+  background: var(--surface-tint-primary);
+  color: var(--color-primary-deep);
+}
+
+.accent-theme-trigger:focus-visible,
+.accent-theme-option:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.accent-theme-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 1000;
+  width: 148px;
+  padding: 5px;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--bg-pure);
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.18);
+}
+
+.accent-theme-option {
+  display: flex;
+  width: 100%;
+  min-height: 36px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 0.78rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.accent-theme-option-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.accent-theme-swatch {
+  width: 10px;
+  height: 10px;
+  flex: 0 0 10px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28);
+}
+
+.accent-theme-swatch.is-green { background: #25D366; }
+.accent-theme-swatch.is-purple { background: #724dca; }
+.accent-theme-swatch.is-red { background: #ca3c3c; }
+.accent-theme-swatch.is-blue { background: #3B82F6; }
+
+.accent-theme-option:hover,
+.accent-theme-option.is-active {
+  background: var(--surface-tint-primary);
+  color: var(--color-primary-deep);
 }
 
 /* Theme Toggle */

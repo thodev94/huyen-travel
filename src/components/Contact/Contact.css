@@ -2,31 +2,17 @@
   position: relative;
   overflow: hidden;
   padding: clamp(72px, 7vw, 112px) 20px 0;
-  background:
-    linear-gradient(135deg, #080c12 0%, #111827 58%, #1f1514 100%);
+  background: var(--bg-brand-dark);
   color: #fff;
   isolation: isolate;
 }
 
 .contact-footer::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  opacity: 0.15;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-  background-size: 72px 72px;
-  mask-image: linear-gradient(to bottom, transparent, #000 26%, transparent 90%);
+  display: none;
 }
 
 .contact-glow {
-  position: absolute;
-  z-index: -1;
-  border-radius: 50%;
-  filter: blur(2px);
-  pointer-events: none;
+  display: none;
 }
 
 .contact-glow-one {
@@ -34,7 +20,6 @@
   right: -140px;
   width: 520px;
   height: 520px;
-  background: radial-gradient(circle, rgba(239, 68, 68, 0.28), transparent 68%);
 }
 
 .contact-glow-two {
@@ -42,7 +27,6 @@
   left: -180px;
   width: 570px;
   height: 570px;
-  background: radial-gradient(circle, rgba(234, 88, 12, 0.18), transparent 68%);
 }
 
 .contact-inner {
@@ -65,7 +49,7 @@
   display: inline-flex;
   align-items: center;
   margin-bottom: 28px;
-  color: #fca5a5;
+  color: color-mix(in srgb, var(--color-primary) 68%, white);
   font-size: 0.74rem;
   font-weight: 900;
   letter-spacing: 0.17em;
@@ -161,8 +145,8 @@ a.contact-direct-item:hover {
   flex: 0 0 40px;
   place-items: center;
   border-radius: 12px;
-  background: rgba(239, 68, 68, 0.13);
-  color: #f87171;
+  background: color-mix(in srgb, var(--color-primary) 16%, transparent);
+  color: color-mix(in srgb, var(--color-primary) 68%, white);
 }
 
 .contact-direct-item small,
@@ -271,9 +255,9 @@ a.contact-direct-item:hover {
 }
 
 .newsletter-input:focus {
-  border-color: rgba(220, 38, 38, 0.52);
+  border-color: color-mix(in srgb, var(--color-primary) 52%, transparent);
   background: #fff;
-  box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.09);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-primary) 9%, transparent);
 }
 
 .newsletter-textarea {
@@ -298,14 +282,14 @@ a.contact-direct-item:hover {
   font: inherit;
   font-size: 0.86rem;
   font-weight: 900;
-  box-shadow: 0 11px 25px rgba(220, 38, 38, 0.26);
+  box-shadow: 0 11px 25px color-mix(in srgb, var(--color-primary) 26%, transparent);
   transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
 }
 
 .newsletter-btn:hover {
   transform: translateY(-2px);
   filter: brightness(1.04);
-  box-shadow: 0 16px 32px rgba(220, 38, 38, 0.36);
+  box-shadow: 0 16px 32px color-mix(in srgb, var(--color-primary) 36%, transparent);
 }
 
 .newsletter-status {
@@ -351,7 +335,7 @@ a.contact-direct-item:hover {
 }
 
 .contact-nav-links a:hover {
-  color: #f87171;
+  color: color-mix(in srgb, var(--color-primary) 68%, white);
 }
 
 .contact-navigation-note {
