@@ -2,8 +2,6 @@ import React from 'react';
 import App from '../../../src/App';
 import toursData from '../../../public/data/tours.json';
 
-export const runtime = 'edge';
-
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
   const p = await params;
   const tour = (toursData as any).find((t: any) => t.id === p.id);

@@ -6,6 +6,8 @@
 # next.js
 .next
 out
+/.open-next
+/.wrangler
 
 # build output (nếu có dùng tool khác)
 dist
