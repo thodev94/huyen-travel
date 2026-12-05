@@ -35,10 +35,21 @@
     color: var(--text-muted);
     cursor: pointer;
     width: 20%;
+    min-width: 0;
     position: relative;
     height: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font: inherit;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     -webkit-tap-highlight-color: transparent;
+  }
+
+  .nav-item:focus-visible {
+    outline: 2px solid var(--color-primary-deep);
+    outline-offset: -4px;
+    border-radius: 12px;
   }
 
   .nav-item svg {
@@ -63,44 +74,4 @@
     stroke-width: 2.5;
   }
 
-  /* Center Highlight Styles */
-  .center-icon-wrap {
-    background: var(--grad-sunset);
-    color: white;
-    width: 62px;
-    height: 62px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: absolute;
-    top: -22px;
-    left: 50%;
-    transform: translateX(-50%);
-    box-shadow: 0 8px 20px rgba(220, 38, 38, 0.35);
-    border: 3px solid var(--bg-pure);
-    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  }
-
-  /* Exclude center button from normal SVG rules */
-  .nav-item.center-action svg {
-    margin-bottom: 0;
-    width: 28px;
-    height: 28px;
-    transform: none;
-  }
-
-  .nav-item.center-action span {
-    position: absolute;
-    bottom: 5px;
-  }
-
-  .nav-item.center-action.active .center-icon-wrap {
-    transform: translateX(-50%) translateY(-6px);
-    box-shadow: 0 12px 24px rgba(220, 38, 38, 0.5);
-  }
-
-  .nav-item.center-action.active span {
-    color: var(--color-primary-deep);
-  }
 }

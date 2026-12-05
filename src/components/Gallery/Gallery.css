@@ -49,12 +49,12 @@
 
 .gallery-title {
   margin: 7px 0 0;
-  color: #dc2626;
+  color: var(--color-primary-deep);
   font-size: clamp(2.1rem, 4vw, 3.65rem);
   line-height: 1.05;
   letter-spacing: -0.055em;
   text-align: left;
-  background: linear-gradient(105deg, #b91c1c 0%, #ef3f24 48%, #f59e0b 100%);
+  background: var(--grad-heading);
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;

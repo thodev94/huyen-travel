@@ -6,6 +6,7 @@ import '../src/components/About/About.css';
 import '../src/components/Services/Services.css';
 import '../src/components/Gallery/Gallery.css';
 import '../src/components/Contact/Contact.css';
+import '../src/components/LocationReviews/LocationReviews.css';
 import '../src/components/FloatingContact/FloatingContact.css';
 import '../src/components/MobileBottomNav/MobileBottomNav.css';
 import '../src/utils/NodeMapper.css';

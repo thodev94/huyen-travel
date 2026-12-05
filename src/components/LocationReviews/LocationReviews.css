@@ -1,0 +1,164 @@
+.location-reviews-section {
+  padding: clamp(72px, 8vw, 112px) 20px;
+  background:
+    radial-gradient(ellipse at 8% 18%, color-mix(in srgb, var(--color-accent-orange) 10%, transparent), transparent 34%),
+    var(--bg-soft);
+}
+
+.location-reviews-shell {
+  width: min(100%, var(--max-width));
+  margin: 0 auto;
+}
+
+.location-reviews-heading {
+  max-width: 720px;
+  margin: 0 auto 40px;
+  text-align: center;
+}
+
+.location-reviews-kicker,
+.location-card-eyebrow {
+  color: var(--color-primary-deep);
+  font-size: 0.74rem;
+  font-weight: 850;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.location-reviews-heading h2 {
+  margin: 12px 0 14px;
+  color: var(--text-primary);
+  font-size: clamp(2rem, 4vw, 3.3rem);
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+}
+
+.location-reviews-heading p,
+.location-review-card p {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.location-reviews-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
+  gap: 22px;
+  align-items: stretch;
+}
+
+.location-map-card,
+.location-review-card {
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  border-radius: 24px;
+  background: var(--bg-pure);
+  box-shadow: 0 18px 50px rgba(15, 23, 42, 0.08);
+}
+
+.location-map-card {
+  padding: 20px;
+}
+
+.location-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 16px;
+}
+
+.location-icon,
+.review-icon {
+  display: grid;
+  flex: 0 0 46px;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border-radius: 15px;
+  background: var(--color-accent-light-orange);
+  color: var(--color-primary-deep);
+}
+
+.location-card-heading h3,
+.location-review-card h3 {
+  margin: 4px 0 0;
+  color: var(--text-primary);
+  font-size: 1.15rem;
+  line-height: 1.35;
+}
+
+.location-map-frame {
+  height: clamp(230px, 28vw, 340px);
+  overflow: hidden;
+  border-radius: 17px;
+  background: var(--bg-soft);
+}
+
+.location-map-frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.location-action,
+.review-action {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 9px;
+  margin-top: 16px;
+  color: var(--color-primary-deep);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.location-action:hover,
+.review-action:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.location-review-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(28px, 4vw, 48px);
+  background:
+    radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--color-accent-orange) 14%, transparent), transparent 48%),
+    var(--bg-pure);
+}
+
+.location-review-card .review-icon {
+  margin-bottom: 25px;
+}
+
+.location-review-card h3 {
+  margin-top: 12px;
+  font-size: clamp(1.45rem, 2.2vw, 2rem);
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+.location-review-card p {
+  margin: 14px 0 2px;
+}
+
+@media (max-width: 760px) {
+  .location-reviews-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .location-map-card {
+    padding: 15px;
+  }
+
+  .location-map-frame {
+    height: 260px;
+  }
+
+  .location-review-card {
+    min-height: 290px;
+  }
+}

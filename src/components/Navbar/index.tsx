@@ -34,7 +34,7 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate, selectedTourId, onSelectTou
       };
     }
 
-    const sections = ['hero', 'about', 'services', 'gallery', 'contact'];
+    const sections = ['hero', 'about', 'services', 'location', 'contact'];
     const observers = sections.map(id => {
       const el = document.getElementById(id);
       if (!el) return null;
@@ -64,7 +64,7 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate, selectedTourId, onSelectTou
     { id: 'hero', label: 'Home' },
     { id: 'about', label: 'About' },
     { id: 'services', label: 'Tours' },
-    { id: 'gallery', label: 'Journal' },
+    { id: 'location', label: 'Location & Reviews' },
     { id: 'contact', label: 'Contact' }
   ];
 

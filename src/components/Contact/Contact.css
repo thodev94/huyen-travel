@@ -97,7 +97,7 @@
 }
 
 .contact-logo-dot {
-  color: #ef4444;
+  color: var(--color-primary-deep);
 }
 
 .contact-intro h2 {
@@ -192,7 +192,7 @@ a.contact-direct-item:hover {
 }
 
 .newsletter-heading > div > span {
-  color: #dc2626;
+  color: var(--color-primary-deep);
   font-size: 0.68rem;
   font-weight: 900;
   letter-spacing: 0.14em;

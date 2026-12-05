@@ -39,6 +39,7 @@ const Hero: React.FC<HeroProps> = ({ onSelectTour }) => {
   const [slots, setSlots] = useState<[number, number, number]>(() => {
     return [0, Math.min(1, FOLDERS.length - 1), Math.min(2, FOLDERS.length - 1)];
   });
+  const [galleryHovered, setGalleryHovered] = useState(false);
   const [slotChanging, setSlotChanging] = useState<number | null>(null);
 
   // Search state
@@ -155,21 +156,36 @@ const Hero: React.FC<HeroProps> = ({ onSelectTour }) => {
 
   // Cycle phone card slots every 5 s
   useEffect(() => {
-    if (isMobile) return;
+    // Keep the cards still while someone is interacting with them. Swapping
+    // an image under the pointer can make the hover state appear to flash.
+    if (isMobile || galleryHovered) return;
 
+    let changeTimeout: ReturnType<typeof setTimeout> | undefined;
     const interval = setInterval(() => {
       const slot = Math.floor(Math.random() * 3) as 0 | 1 | 2;
       setSlotChanging(slot);
       const current = slots[slot];
-      let next = current;
-      while (next === current && FOLDERS.length > 1) next = Math.floor(Math.random() * FOLDERS.length);
-      setTimeout(() => {
-        setSlots(prev => { const c = [...prev] as [number, number, number]; c[slot] = next; return c; });
+      const usedByOtherCards = new Set(slots.filter((_, index) => index !== slot));
+      const availableSlots = FOLDERS
+        .map((_, index) => index)
+        .filter(index => index !== current && !usedByOtherCards.has(index));
+      if (availableSlots.length === 0) return;
+      const next = availableSlots[Math.floor(Math.random() * availableSlots.length)];
+      changeTimeout = setTimeout(() => {
+        setSlots(prev => {
+          if (prev.some((value, index) => index !== slot && value === next)) return prev;
+          const c = [...prev] as [number, number, number];
+          c[slot] = next;
+          return c;
+        });
         setSlotChanging(null);
       }, 400);
     }, 5000);
-    return () => clearInterval(interval);
-  }, [slots, isMobile]);
+    return () => {
+      clearInterval(interval);
+      if (changeTimeout) clearTimeout(changeTimeout);
+    };
+  }, [slots, isMobile, galleryHovered]);
 
 
   const getSlotImage = (idx: number) => {
@@ -250,7 +266,12 @@ const Hero: React.FC<HeroProps> = ({ onSelectTour }) => {
           </div>
 
           {mounted && !isMobile && (
-            <div className="hero-mini-gallery hero-anim" aria-label="Featured tours">
+            <div
+              className="hero-mini-gallery hero-anim"
+              aria-label="Featured tours"
+              onPointerEnter={() => setGalleryHovered(true)}
+              onPointerLeave={() => setGalleryHovered(false)}
+            >
               {[
                 { data: left, slot: 0 },
                 { data: center, slot: 1, priority: true },
@@ -258,8 +279,16 @@ const Hero: React.FC<HeroProps> = ({ onSelectTour }) => {
               ].map(({ data, slot, priority }) => (
                 <div key={slot} className={`hero-phone-card hero-phone-card-${slot}`}
                   onClick={() => { const t = tours.find(t => (t as any).folder === FOLDERS[slots[slot]]); if (t && onSelectTour) onSelectTour(t.id); }}>
-                  <Image src={data.url} alt={data.title} fill sizes="(max-width: 1180px) 130px, 170px" className="hero-phone-card-img"
-                    style={{ objectFit: 'cover' }} {...(priority ? { priority: true } : {})} />
+                  <Image
+                    src={data.url}
+                    alt={data.title}
+                    fill
+                    sizes="(max-width: 1060px) 130px, (max-width: 1180px) 150px, 180px"
+                    quality={82}
+                    className="hero-phone-card-img"
+                    style={{ objectFit: 'cover' }}
+                    {...(priority ? { priority: true } : {})}
+                  />
                   <div className="hero-phone-card-label">{data.title}</div>
                 </div>
               ))}

@@ -85,7 +85,7 @@
 }
 
 .box2-languages .tag-en {
-  color: #B91C1C;
+  color: var(--color-primary-dark);
 }
 
 .box2-languages .tag-vi {

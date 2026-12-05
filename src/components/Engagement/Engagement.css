@@ -225,7 +225,7 @@
 
 .engagement-story-note svg {
   flex-shrink: 0;
-  color: #dc2626;
+  color: var(--color-primary-deep);
 }
 
 .engagement-copy em {

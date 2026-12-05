@@ -17,6 +17,7 @@ import {
 import Services from './components/Services';
 import Gallery from './components/Gallery';
 import Contact from './components/Contact';
+import LocationReviews from './components/LocationReviews';
 import TourDetail from './components/TourDetail';
 import FloatingContact from './components/FloatingContact';
 import MobileBottomNav from './components/MobileBottomNav';
@@ -125,6 +126,7 @@ const App: React.FC<AppProps> = ({ initialTourId = null }) => {
           <TrustStrip />
           <About />
           <Services onSelectTour={setSelectedTourId} />
+          <LocationReviews />
           <PrivateBenefits />
           <JourneyTimeline />
           <BrandStory />

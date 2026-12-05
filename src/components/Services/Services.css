@@ -69,7 +69,7 @@
   letter-spacing: -0.06em;
   padding-bottom: 0.08em;
   overflow: visible;
-  background: linear-gradient(105deg, #dc2626 0%, #f43f2f 25%, #ff7a00 48%, #f6ad00 65%, #dc2626 100%);
+  background: var(--grad-heading);
   background-size: 260% 100%;
   background-clip: text;
   -webkit-background-clip: text;
@@ -81,7 +81,7 @@
 
 .services-title::after {
   width: 72px;
-  background: linear-gradient(90deg, #dc2626, #ff7a00, #fbbf24);
+  background: var(--grad-heading);
   background-size: 200% 100%;
   box-shadow: 0 5px 14px rgba(239, 68, 68, 0.32);
   animation: serviceTitleUnderline 2.4s ease-in-out infinite;
@@ -128,13 +128,13 @@
 }
 
 .services-count strong {
-  color: #dc2626;
+  color: var(--color-primary-deep);
   font-size: clamp(2.6rem, 4.5vw, 4rem);
   font-weight: 950;
   line-height: 1.08;
   letter-spacing: -0.055em;
   padding: 0.04em 0 0.08em;
-  background: linear-gradient(135deg, #b91c1c 5%, #f04424 50%, #f59e0b 100%);
+  background: var(--grad-heading);
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -388,7 +388,7 @@
   border: 1px solid rgba(255, 255, 255, 0.56);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.9);
-  color: #b91c1c;
+  color: var(--color-primary-dark);
   font-size: 0.66rem;
   font-weight: 900;
   letter-spacing: 0.09em;
@@ -422,12 +422,12 @@
 
 .card-title {
   margin-bottom: 13px;
-  color: #dc2626;
+  color: var(--color-primary-deep);
   font-size: clamp(1.24rem, 1.75vw, 1.55rem);
   font-weight: 900;
   line-height: 1.22;
   letter-spacing: -0.03em;
-  background: linear-gradient(105deg, #a91010 0%, #d92525 42%, #ea580c 74%, #b91c1c 100%);
+  background: var(--grad-heading);
   background-size: 180% 100%;
   background-clip: text;
   -webkit-background-clip: text;
