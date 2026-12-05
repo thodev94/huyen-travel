@@ -1,5 +1,6 @@
 # dependencies
 /node_modules
+/next-security-upgrade-16.5.0/
 
 # next.js
 .next
